@@ -1,0 +1,14 @@
+[Unit]
+Description=Xiaolu Guangnian memory context service
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/xiaolu
+ExecStart=/usr/local/bin/python3 -m memoir_context.server --db /root/xiaolu/data/memoir.db --host 127.0.0.1 --port 8787
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

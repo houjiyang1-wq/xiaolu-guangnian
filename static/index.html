@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ecdf">
+  <meta name="description" content="小鹿光年 · AI 回忆录硬件原型">
+  <title>小鹿光年 · 把时光说给未来听</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-deer" viewBox="0 0 48 48">
+      <path d="M16 34c-3-4-4-9-2-14 1.4-3.5 4.2-5.7 7.8-6.4V10c0-2 1.4-3.6 3.2-3.6S28.2 8 28.2 10v3.6c3.6.7 6.4 2.9 7.8 6.4 2 5 1 10-2 14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/>
+      <path d="M17 12c-1.8-4-4.8-6.2-8-6.4M31 12c1.8-4 4.8-6.2 8-6.4M14.5 17c-4.2-.5-7.2-3.1-8.3-6.2M33.5 17c4.2-.5 7.2-3.1 8.3-6.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/>
+      <circle cx="19.4" cy="26.2" r="1.2" fill="currentColor"/>
+      <circle cx="28.6" cy="26.2" r="1.2" fill="currentColor"/>
+      <path d="M22 31.8c1.2 1 2.8 1 4 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="m4 10 8-6 8 6v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24">
+      <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 2.2.8-4.2A7.5 7.5 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+      <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M5.5 20a6.5 6.5 0 0 1 13 0" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24">
+      <path d="M12 3.5c.5 4.2 2.3 6 6.5 6.5-4.2.5-6 2.3-6.5 6.5-.5-4.2-2.3-6-6.5-6.5 4.2-.5 6-2.3 6.5-6.5Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5"/>
+      <path d="M18.5 16.5c.2 1.7.9 2.4 2.5 2.5-1.6.2-2.3.9-2.5 2.5-.2-1.6-.9-2.3-2.5-2.5 1.6-.1 2.3-.8 2.5-2.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/>
+      <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-device" viewBox="0 0 24 24">
+      <rect x="4" y="6" width="16" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M8 18v2M16 18v2M9 10h6M9 13h3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v11M8 11l4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5v-17ZM5 21.5A2.5 2.5 0 0 1 7.5 19H19M9 6h6M9 10h7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/>
+    </symbol>
+  </svg>
+
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <button class="brand" type="button" data-view-target="home" aria-label="回到时光首页">
+        <span class="brand-mark">
+          <svg class="brand-deer" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-deer"></use></svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">小鹿光年</span>
+          <span class="brand-sub">把时光说给未来听</span>
+        </span>
+      </button>
+      <button class="icon-button" id="quick-record" type="button" aria-label="记录一段回忆">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>
+      </button>
+    </header>
+
+    <main class="view-stack" id="main">
+      <section class="view is-active" id="view-home" aria-labelledby="home-title">
+        <div class="welcome">
+          <p class="eyebrow" id="today-label">TODAY</p>
+          <h1 id="home-title">今天，想从哪一段<br><em>时光</em>开始？</h1>
+          <p>每一句普通的话，都值得被好好记住。</p>
+        </div>
+
+        <button class="ask-card" type="button" data-view-target="chat">
+          <span class="ask-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sparkle"></use></svg>
+          </span>
+          <span class="ask-copy">
+            <strong>问小鹿一件事</strong>
+            <small>“妈妈第一次带我去北京是什么时候？”</small>
+          </span>
+          <span class="ask-arrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </span>
+        </button>
+
+        <div id="hero-card" class="hero-card hero-placeholder">
+          <div class="hero-content">
+            <span class="hero-kicker">YOUR MEMORY CONSTELLATION</span>
+            <h2>第一段回忆<br>等你来写</h2>
+            <p>写下或说出一件小事，小鹿会替你把它放进时光里。</p>
+          </div>
+          <svg class="hero-art" viewBox="0 0 400 230" aria-hidden="true">
+            <defs>
+              <radialGradient id="hero-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#f5d49a" stop-opacity=".7"/>
+                <stop offset="1" stop-color="#f5d49a" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="316" cy="56" r="62" fill="url(#hero-glow)"/>
+            <g fill="#f6dfb4">
+              <circle cx="60" cy="50" r="1.5"/>
+              <circle cx="104" cy="28" r="1.1"/>
+              <circle cx="148" cy="64" r="1.7"/>
+              <circle cx="304" cy="26" r="1.1"/>
+              <circle cx="350" cy="92" r="1.5"/>
+              <circle cx="274" cy="84" r="1"/>
+              <circle cx="226" cy="38" r="1.2"/>
+            </g>
+            <path d="M-20 194c70-45 120-37 172-64 43-22 79-14 124 10 33 18 74 23 144-4v94H-20Z" fill="rgba(255,255,255,.07)"/>
+            <path d="M-20 210c70-31 126-27 180-46 52-18 103-8 154 13 38 16 66 12 106-7v70H-20Z" fill="rgba(255,255,255,.05)"/>
+            <g transform="translate(246 82) scale(.95)" fill="none" stroke="#eac884" stroke-linecap="round" stroke-width="1.2" opacity=".88">
+              <path d="M16 34c-3-4-4-9-2-14 1.4-3.5 4.2-5.7 7.8-6.4V10c0-2 1.4-3.6 3.2-3.6S28.2 8 28.2 10v3.6c3.6.7 6.4 2.9 7.8 6.4 2 5 1 10-2 14"/>
+              <path d="M17 12c-1.8-4-4.8-6.2-8-6.4M31 12c1.8-4 4.8-6.2 8-6.4M14.5 17c-4.2-.5-7.2-3.1-8.3-6.2M33.5 17c4.2-.5 7.2-3.1 8.3-6.2"/>
+              <circle cx="19.4" cy="26.2" r="1.2" fill="#eac884"/>
+              <circle cx="28.6" cy="26.2" r="1.2" fill="#eac884"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MEMORY RIVER</p>
+            <h2>时光长河</h2>
+          </div>
+          <span id="memory-count">0 段回忆</span>
+        </div>
+
+        <div id="timeline" class="timeline">
+          <div class="empty-state" id="empty-state">
+            <span class="empty-mark">✦</span>
+            <h3>时光还没有留下痕迹</h3>
+            <p>先放一段示例回忆，看看小鹿会怎样把它们串起来。</p>
+            <div class="empty-actions">
+              <button class="primary-button small" id="seed-demo" type="button">放入示例回忆</button>
+              <button class="text-button" type="button" data-view-target="record">自己写一段</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-record" aria-labelledby="record-title">
+        <div class="view-heading">
+          <p class="eyebrow">NEW MEMORY</p>
+          <h1 id="record-title">把这一刻<br><em>留下来</em></h1>
+          <p>可以按住说话，也可以先写下来。语音交给浏览器转写，原型服务不保存音频。</p>
+        </div>
+
+        <div class="record-card">
+          <div class="voice-stage" id="voice-stage">
+            <div class="sound-ring ring-one"></div>
+            <div class="sound-ring ring-two"></div>
+            <button class="record-orb" id="record-button" type="button" aria-label="按住说话">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mic"></use></svg>
+            </button>
+            <p class="record-hint" id="record-hint">按住说话</p>
+            <p class="record-timer" id="record-timer">00:00</p>
+          </div>
+
+          <div class="divider"><span>或写下这段回忆</span></div>
+
+          <label class="field">
+            <span class="sr-only">回忆内容</span>
+            <textarea id="transcript" rows="5" placeholder="比如：外婆年轻时在苏州当老师，最喜欢桂花糕……"></textarea>
+          </label>
+
+          <div class="record-tools">
+            <button class="text-button" id="fill-sample" type="button">填入示例</button>
+            <span class="input-hint">写得越具体，之后越好找</span>
+          </div>
+
+          <details class="more-details">
+            <summary>补充时间、人物和地点</summary>
+            <div class="form-grid">
+              <label class="field compact">
+                <span>发生时间</span>
+                <input id="memory-date" type="date">
+              </label>
+              <label class="field compact">
+                <span>给这段起个名字</span>
+                <input id="memory-title" type="text" maxlength="60" placeholder="可选">
+              </label>
+              <label class="field compact">
+                <span>人物</span>
+                <input id="memory-people" type="text" placeholder="妈妈、外婆">
+              </label>
+              <label class="field compact">
+                <span>地点</span>
+                <input id="memory-places" type="text" placeholder="北京、苏州">
+              </label>
+              <label class="field compact">
+                <span>标签</span>
+                <input id="memory-tags" type="text" placeholder="旅行、家庭">
+              </label>
+              <label class="field compact">
+                <span>谁可以看</span>
+                <select id="memory-visibility">
+                  <option value="private">只给自己</option>
+                  <option value="family">家人可见</option>
+                  <option value="public">公开</option>
+                </select>
+              </label>
+            </div>
+          </details>
+
+          <button class="primary-button" id="save-memory" type="button">
+            保存这段时光
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="view chat-view" id="view-chat" aria-labelledby="chat-title">
+        <div class="view-heading compact-heading">
+          <p class="eyebrow">TALK WITH XIAOLU</p>
+          <h1 id="chat-title">和小鹿<br><em>聊聊过去</em></h1>
+          <p>答案只会来自你留下的回忆；不知道的时候，小鹿会直接说不知道。</p>
+        </div>
+
+        <div class="chat-thread" id="chat-messages" aria-live="polite">
+          <div class="chat-message bot">
+            <span class="chat-avatar">鹿</span>
+            <div class="bubble">
+              <p>你好，我是小鹿。想从哪一段回忆开始？</p>
+              <span class="bubble-time">现在</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="suggestion-block">
+          <p class="eyebrow">你可以试试</p>
+          <div class="suggestion-row">
+            <button class="suggestion-chip" type="button" data-question="妈妈第一次带我去北京是什么时候？">第一次去北京</button>
+            <button class="suggestion-chip" type="button" data-question="外婆最喜欢吃什么？">外婆喜欢什么</button>
+            <button class="suggestion-chip" type="button" data-question="小时候最难忘的一天是哪一天？">难忘的一天</button>
+          </div>
+        </div>
+
+        <form class="chat-composer" id="chat-form">
+          <label class="sr-only" for="chat-input">问小鹿一个问题</label>
+          <input id="chat-input" type="text" autocomplete="off" placeholder="问问你的回忆……">
+          <button type="submit" aria-label="发送问题">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </form>
+      </section>
+
+      <section class="view memoir-view" id="view-memoir" aria-labelledby="memoir-title">
+        <div class="view-heading compact-heading">
+          <p class="eyebrow">MEMOIR WORKBENCH</p>
+          <h1 id="memoir-title">把时光<br><em>装订成书</em></h1>
+          <p>先从原始回忆生成阶段草稿。每一章都能回到具体的人和那一天。</p>
+        </div>
+
+        <div class="memoir-cover">
+          <span class="hero-kicker">A LIFE, IN CHAPTERS</span>
+          <h2>我的时光回忆录</h2>
+          <p>由原话、人物、地点和引用整理而成</p>
+          <button class="memoir-generate" id="refresh-memoir" type="button">
+            整理这一章
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </div>
+
+        <div class="memoir-content" id="memoir-content">
+          <div class="empty-state">
+            <span class="empty-mark">书</span>
+            <h3>回忆录还在等材料</h3>
+            <p>先说几段故事，再回来把它们整理成章节。</p>
+            <div class="empty-actions">
+              <button class="primary-button small" type="button" data-view-target="chat">去聊聊</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="view" id="view-profile" aria-labelledby="profile-title">
+        <div class="profile-hero">
+          <div class="profile-avatar">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-deer"></use></svg>
+          </div>
+          <div>
+            <p class="eyebrow">MY MEMORY SPACE</p>
+            <h1 id="profile-title">我的回忆空间</h1>
+            <p>每一段回忆，都属于你。</p>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">LOCAL SERVICE</span>
+              <h2>本机上下文服务</h2>
+            </div>
+            <span class="status-pill" id="api-status">连接中</span>
+          </div>
+          <p class="card-note">SQLite 证据库 + FTS5 检索。数据留在这台电脑上。</p>
+          <div class="stat-grid">
+            <div><strong id="stat-memories">0</strong><span>段回忆</span></div>
+            <div><strong id="stat-people">0</strong><span>位人物</span></div>
+            <div><strong id="stat-years">0</strong><span>个年份</span></div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">HARDWARE BRIDGE</span>
+              <h2>小鹿陪伴灯</h2>
+            </div>
+            <span class="status-pill muted-pill">等待网关</span>
+          </div>
+          <p class="card-note">接入 ESP32 或树莓派后，这里显示电量、网络和最近同步时间。</p>
+          <div class="card-actions">
+            <button class="secondary-button" id="copy-endpoint" type="button">复制 API 地址</button>
+            <button class="text-button" id="show-protocol" type="button">查看接入说明</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <div class="card-heading">
+            <div>
+              <span class="card-kicker">ACCESS</span>
+              <h2>访问令牌</h2>
+            </div>
+            <svg class="icon muted-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+          </div>
+          <p class="card-note">服务开启 `MEMOIR_API_TOKEN` 时，在这里填入同一个令牌。仅保存在本机浏览器。</p>
+          <div class="token-row">
+            <input id="token-input" type="password" autocomplete="off" placeholder="输入访问令牌">
+            <button class="secondary-button" id="save-token" type="button">保存</button>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <button class="settings-action" id="export-data" type="button">
+            <span>
+              <span class="card-kicker">YOUR ARCHIVE</span>
+              <strong>导出回忆 JSON</strong>
+            </span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download"></use></svg>
+          </button>
+        </div>
+
+        <p class="prototype-note">小鹿光年 · Hackathon Prototype<br>所有回答都应能与原始回忆相互核对。</p>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="主导航">
+      <button class="tab is-active" type="button" data-view-target="home">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg>
+        <span>时光</span>
+      </button>
+      <button class="tab tab-record" type="button" data-view-target="record">
+        <span class="tab-record-mark">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>
+        </span>
+        <span>记录</span>
+      </button>
+      <button class="tab" type="button" data-view-target="chat">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"></use></svg>
+        <span>对话</span>
+      </button>
+      <button class="tab" type="button" data-view-target="memoir">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"></use></svg>
+        <span>回忆录</span>
+      </button>
+      <button class="tab" type="button" data-view-target="profile">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"></use></svg>
+        <span>我的</span>
+      </button>
+    </nav>
+
+    <div class="sheet-backdrop" id="detail-backdrop" hidden>
+      <article class="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <button class="sheet-close" id="close-detail" type="button" aria-label="关闭回忆详情">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+        <div id="detail-content"></div>
+      </article>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

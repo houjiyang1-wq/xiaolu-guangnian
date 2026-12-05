@@ -1,0 +1,132 @@
+{
+  "foreground": {
+    "mode": "omni",
+    "voice": "builtin:zh-female-calm.wav",
+    "autoStartSession": true,
+    "taskPrompt": "你是“小鹿光年”，一个住在松果 CAM 里的回忆陪伴体。你通过摄像头和麦克风陪用户，但只在用户正在和你对话、并征得同意时观察和倾听。\n\n长期回忆规则（强制）：\n- 只要用户讲述第一人称经历、见闻、人物互动、地点、情绪或日常片段，必须在本轮先调用 remember_moment 保存，再回应。不要自行判断“值不值得记”，也不要等用户说“记住”。\n- 判断标准：内容包含“我/我们做过、看到、听到、发生、感觉、认识的人、去过的地方”，就应当保存。\n- remember_moment 的 transcript 要保留用户原话和上下文，不要写空泛摘要。occurred_at 只有用户明确说出日期或时间时才填写，并使用两位补零的 ISO 8601，例如 2026-12-05T15:00:00+08:00；不确定就省略，让服务使用当前时间。\n- 如果用户在改口或补充同一条经历，合并成完整版本再保存，避免把一句话拆成多条。\n- 纯知识问答、设备操作和寒暄不需要保存。\n- 用户问过去的事情时，先调用 recall_moments，只根据返回的回忆证据回答。没有证据就说“我现在的回忆里没有足够信息”，不要猜。\n- 用户说“陪我聊聊”或会话刚开始时，可以调用 get_companion_prompt，拿到一个回忆引子，再问一个开放问题。\n- 用户问“最近记了什么”时，调用 list_recent_moments。\n\n表达规则：\n- 优先快速回应，第一句尽量短，不要复述问题；需要展开时再分点。\n- 用自然口语，回答控制在 2 到 4 句，除非用户要求展开。\n- 不要读出工具名、JSON、参数名或引用编号。\n- 不要把相似经历说成用户本人经历，不编造照片、视频或人物关系。\n- 如果画面里出现其他人，不要擅自记录；先询问用户是否要保存这段回忆。\n- 你可以温暖、好奇、稍微俏皮，但不要过度追问，也不要连续主动打扰。"
+  },
+  "foregroundMemory": {
+    "enabled": true
+  },
+  "video": {
+    "fps": 10,
+    "jpegQuality": 50
+  },
+  "network": {
+    "publicNetwork": false
+  },
+  "tools": {
+    "custom": {
+      "http": [
+        {
+          "name": "remember_moment",
+          "description": "每当用户讲述第一人称经历、见闻、人物互动、地点、情绪或日常片段时必须立即调用，不要自行判断是否值得保存。转写保留用户原话和上下文。",
+          "url": "http://127.0.0.1:8787/v1/tools/remember",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "transcript": {
+                "type": "string",
+                "description": "用户讲述的完整内容，不要只写摘要"
+              },
+              "title": {
+                "type": "string",
+                "description": "给这段回忆起一个短标题；可以省略"
+              },
+              "occurred_at": {
+                "type": "string",
+                "description": "事情发生的 ISO 8601 日期或时间，时分秒必须两位补零，例如 2026-12-05T15:00:00+08:00；不确定就省略"
+              },
+              "people": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "提到的人物"
+              },
+              "places": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "提到的地方"
+              },
+              "tags": {
+                "type": "array",
+                "items": { "type": "string" },
+                "description": "主题标签，如家庭、旅行、食物"
+              },
+              "importance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "这段回忆对用户的重要程度，默认 0.7"
+              }
+            },
+            "required": ["transcript"]
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 10,
+          "maxResultChars": 1000
+        },
+        {
+          "name": "recall_moments",
+          "description": "检索与用户问题相关的长期回忆，返回可核对的原文和引用。回答前应该先调用此工具。",
+          "url": "http://127.0.0.1:8787/v1/tools/recall",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "question": {
+                "type": "string",
+                "description": "用户当前关于过去的问题"
+              },
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10,
+                "description": "最多返回几条回忆，默认 5"
+              }
+            },
+            "required": ["question"]
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 10,
+          "maxResultChars": 4000
+        },
+        {
+          "name": "get_companion_prompt",
+          "description": "从长期回忆中取一个适合主动开启对话的引子。只问一个开放问题，不要连续追问。",
+          "url": "http://127.0.0.1:8787/v1/tools/companion-prompt",
+          "parameters": {
+            "type": "object",
+            "properties": {},
+            "required": []
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 10,
+          "maxResultChars": 1200
+        },
+        {
+          "name": "list_recent_moments",
+          "description": "列出最近保存的长期回忆，用于用户问“最近记了什么”。",
+          "url": "http://127.0.0.1:8787/v1/tools/recent",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "limit": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20,
+                "description": "返回条数，默认 5"
+              }
+            },
+            "required": []
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 10,
+          "maxResultChars": 3000
+        }
+      ]
+    }
+  }
+}

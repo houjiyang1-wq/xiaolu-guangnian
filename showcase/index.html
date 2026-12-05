@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3ecdf">
+  <title>小鹿光年 · 把一生说给未来听</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="paper-grain"></div>
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <header class="site-header">
+    <a class="mini-brand" href="#story">
+      <span class="mini-deer">鹿</span>
+      <span>
+        <strong>小鹿光年</strong>
+        <small>AI MEMOIR COMPANION</small>
+      </span>
+    </a>
+    <nav>
+      <a href="#functions">功能</a>
+      <a href="#architecture">架构</a>
+      <a href="#memory">记忆</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="story">
+      <div class="hero-copy" data-reveal>
+        <p class="kicker">PINE CAM × MODELBEST × OPENCLAW MEMORY</p>
+        <h1>有些故事<br><em>不该只留在</em><br>聊天记录里。</h1>
+        <p class="hero-intro">
+          小鹿光年不是一台会回答问题的相机。<br>
+          它是一个愿意听、记得住、知道什么时候停下来的<br>
+          <strong>人生访谈者</strong>。
+        </p>
+        <div class="hero-actions">
+          <a class="button button-solid" href="#architecture">看看它怎么记住</a>
+          <a class="quiet-link" href="#closing">读最后一句话 <span>↘</span></a>
+        </div>
+      </div>
+
+      <div class="hero-scene" data-reveal>
+        <div class="halo halo-one"></div>
+        <div class="halo halo-two"></div>
+        <div class="constellation" aria-hidden="true">
+          <span class="star star-a">✦</span>
+          <span class="star star-b">·</span>
+          <span class="star star-c">·</span>
+          <span class="star star-d">✦</span>
+          <svg viewBox="0 0 480 500" role="img" aria-label="一只由星线勾勒的小鹿">
+            <g class="deer-line" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M166 351c-30-42-38-95-18-148 14-37 42-61 78-68V78c0-22 15-38 34-38s34 16 34 38v57c36 7 64 31 78 68 20 53 12 106-18 148"/>
+              <path d="M177 113c-19-43-50-66-84-68M315 113c19-43 50-66 84-68M145 169c-45-5-77-33-88-66M359 169c45-5 77-33 88-66"/>
+              <path d="M226 120c-13-18-28-28-45-33M266 120c13-18 28-28 45-33"/>
+              <path d="M192 236c9 7 18 7 27 0M273 236c9 7 18 7 27 0"/>
+              <path d="M236 293c11 9 24 9 35 0"/>
+            </g>
+            <g fill="#f0d9b1">
+              <circle cx="206" cy="251" r="4"/>
+              <circle cx="287" cy="251" r="4"/>
+              <circle cx="252" cy="286" r="3"/>
+            </g>
+            <g fill="#d7a45f" opacity=".8">
+              <circle cx="88" cy="95" r="2"/>
+              <circle cx="397" cy="120" r="2"/>
+              <circle cx="78" cy="257" r="1.5"/>
+              <circle cx="428" cy="293" r="1.5"/>
+              <circle cx="130" cy="390" r="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="memory-float float-one">
+          <span>1988 · 苏州</span>
+          <strong>外婆的桂花糕</strong>
+          <small>每年秋天，院子里都是甜的。</small>
+        </div>
+        <div class="memory-float float-two">
+          <span>1998 · 北京</span>
+          <strong>第一次坐火车</strong>
+          <small>醒来时，窗外全是金色麦田。</small>
+        </div>
+        <p class="scene-note">它的记忆，不是档案。<br>是被认真听过的日子。</p>
+      </div>
+    </section>
+
+    <section class="manifesto" data-reveal>
+      <div class="manifesto-rule"></div>
+      <p class="kicker">A SMALL MACHINE WITH A LONG MEMORY</p>
+      <h2>我们不是把 AI<br>装进一台相机。</h2>
+      <p class="manifesto-big">
+        我们让一台相机，学会把人的一生<br>
+        <em>慢慢讲回来。</em>
+      </p>
+      <p class="manifesto-small">
+        它不替你总结人生，也不替你决定什么值得留下。<br>
+        它只是听，记住，然后在某一天，把散落的时光递还给你。
+      </p>
+    </section>
+
+    <section class="functions section" id="functions">
+      <div class="section-intro" data-reveal>
+        <p class="kicker">01 / WHAT IT CAN DO</p>
+        <h2>一台机器，<br><em>六种陪伴。</em></h2>
+        <p>从一句“你还记得吗”开始，到一本可以捧在手里的回忆录。</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-wide" data-reveal>
+          <span class="feature-no">01</span>
+          <div class="feature-line"></div>
+          <h3>随时开口，随时停下</h3>
+          <p>全双工实时对话。用户可以打断、改口、沉默，麦克风和摄像头只服务于正在进行的那段谈话。</p>
+          <span class="status status-live">已跑通 · O5 Harness</span>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-no">02</span>
+          <div class="feature-line"></div>
+          <h3>听得出情绪</h3>
+          <p>表情、声音和文字一起判断。情绪变重时，访谈先停下来，安慰比下一题重要。</p>
+          <span class="status status-next">下一步 · 人脸/表情</span>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-no">03</span>
+          <div class="feature-line"></div>
+          <h3>记得住细节</h3>
+          <p>把一句“外婆喜欢桂花糕”，变成有时间、有人物、有原文出处的记忆卡。</p>
+          <span class="status status-live">已跑通 · 本地记忆</span>
+        </article>
+        <article class="feature-card feature-wide align-right" data-reveal>
+          <span class="feature-no">04</span>
+          <div class="feature-line"></div>
+          <h3>在合适的时候，主动想起</h3>
+          <p>不是每次都用同一句“你好”。它会从高重要度、合适时机的记忆里取出一个引子，轻轻问起。</p>
+          <span class="status status-live">已跑通 · 主动引子</span>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-no">05</span>
+          <div class="feature-line"></div>
+          <h3>写成章节</h3>
+          <p>先出阶段草稿，再让用户试听、修改。每句话都能沿着引用回到原始记忆。</p>
+          <span class="status status-live">已跑通 · 阶段稿</span>
+        </article>
+        <article class="feature-card" data-reveal>
+          <span class="feature-no">06</span>
+          <div class="feature-line"></div>
+          <h3>越聊越懂你</h3>
+          <p>学习穿衣、饮食、居住、出行和说话方式。只把有证据的偏好说出来，不把推测当事实。</p>
+          <span class="status status-next">下一步 · 用户画像</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="flow section" data-reveal>
+      <div class="section-intro">
+        <p class="kicker">02 / THE LOOP</p>
+        <h2>聊天只是入口。<br><em>留下才是答案。</em></h2>
+      </div>
+      <div class="flow-line">
+        <div class="flow-step">
+          <span class="flow-num">01</span>
+          <h3>听见</h3>
+          <p>语音、画面、停顿和表情</p>
+        </div>
+        <div class="flow-dot"></div>
+        <div class="flow-step">
+          <span class="flow-num">02</span>
+          <h3>记住</h3>
+          <p>原始事件 → 事实与故事</p>
+        </div>
+        <div class="flow-dot"></div>
+        <div class="flow-step">
+          <span class="flow-num">03</span>
+          <h3>想起</h3>
+          <p>人物、时间、地点与相似经历</p>
+        </div>
+        <div class="flow-dot"></div>
+        <div class="flow-step">
+          <span class="flow-num">04</span>
+          <h3>写下</h3>
+          <p>章节草稿 → 用户确认 → 成书</p>
+        </div>
+      </div>
+      <p class="flow-footnote">它不追求“记住越多越好”。它追求的是：<strong>在需要的时候，想起对的那一件。</strong></p>
+    </section>
+
+    <section class="architecture section" id="architecture">
+      <div class="section-intro" data-reveal>
+        <p class="kicker">03 / THE ARCHITECTURE</p>
+        <h2>一台相机背后，<br><em>有一座记忆的房子。</em></h2>
+        <p>实时交互层与长期记忆层分开。O5 负责当下的听与说，Memoir Core 负责把当下变成可追溯的过去。</p>
+      </div>
+
+      <div class="arch-board" data-reveal>
+        <div class="arch-column device-col">
+          <div class="arch-label">01 · DEVICE</div>
+          <div class="device-mark">◉</div>
+          <h3>松果 CAM</h3>
+          <p>摄像头 · 双麦 · 扬声器 · 2.4 寸触摸屏</p>
+          <div class="arch-tags">
+            <span>O5 Harness</span>
+            <span>实时视频</span>
+            <span>打断/回声消除</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-column core-col">
+          <div class="arch-label">02 · MEMOIR CORE</div>
+          <div class="core-orbit"></div>
+          <h3>访谈编排</h3>
+          <p>访谈导演 · 情绪安全闸 · 上下文编译器 · 记忆代谢</p>
+          <div class="arch-tags">
+            <span>Interview Director</span>
+            <span>Emotion Guard</span>
+            <span>Context Compiler</span>
+          </div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-column memory-col">
+          <div class="arch-label">03 · MEMORY</div>
+          <div class="book-mark">▤</div>
+          <h3>记忆与书稿</h3>
+          <p>SQLite · FTS5 · 事实 · 摘要 · 阶段章节</p>
+          <div class="arch-tags">
+            <span>可追溯</span>
+            <span>可删除</span>
+            <span>可校对</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-caption">
+        <span>松果 CAM 负责“现在”</span>
+        <span>Memoir Core 负责“曾经”</span>
+        <span>用户负责“是否留下”</span>
+      </div>
+    </section>
+
+    <section class="memory section" id="memory">
+      <div class="section-intro" data-reveal>
+        <p class="kicker">04 / BORROWED FROM OPENCLAW</p>
+        <h2>不是更大的上下文，<br><em>是更有分寸的记忆。</em></h2>
+        <p>借鉴 OpenClaw 的分层记忆与上下文治理，把“永远记住”改造成“知道什么该被留下、什么该被核对”。</p>
+      </div>
+
+      <div class="memory-explorer" data-reveal>
+        <div class="layer-tabs" role="tablist" aria-label="记忆层级">
+          <button class="layer-tab is-active" type="button" data-layer="l0">L0 原始事件</button>
+          <button class="layer-tab" type="button" data-layer="l1">L1 摘要 DAG</button>
+          <button class="layer-tab" type="button" data-layer="l2">L2 结构化事实</button>
+          <button class="layer-tab" type="button" data-layer="l3">L3 回忆片段</button>
+          <button class="layer-tab" type="button" data-layer="l4">L4 用户画像</button>
+        </div>
+        <div class="layer-detail">
+          <div class="layer-index" id="layer-index">L0</div>
+          <div>
+            <p class="layer-kicker" id="layer-kicker">LOSSLESS EVENT LOG</p>
+            <h3 id="layer-title">每一次听见，都先原样留下。</h3>
+            <p id="layer-copy">用户、助手、工具、情绪和设备事件进入不可变日志。摘要是后来生成的，原文永远可以回去。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="borrow-note">
+        <div class="borrow-mark">借来的骨架</div>
+        <div class="borrow-list">
+          <span>无损会话日志</span>
+          <span>摘要 DAG</span>
+          <span>事实/实体/关系</span>
+          <span>Always-loaded context</span>
+          <span>事实抽取与缺口检测</span>
+          <span>衰减 · 校正 · 再确认</span>
+        </div>
+        <p>但这里没有“自动结晶成永恒人格”。回忆录产品的最后一道门，始终是用户自己的确认。</p>
+      </div>
+    </section>
+
+    <section class="platform section">
+      <div class="section-intro" data-reveal>
+        <p class="kicker">05 / MODELBEST ON BOARD</p>
+        <h2>平台能力，<br><em>被藏进陪伴里。</em></h2>
+        <p>MAP 绑定让设备可以直接调用模型；O5 负责实时对话，其他能力按需接在记忆与写作链路上。</p>
+      </div>
+      <div class="platform-grid">
+        <div class="platform-card" data-reveal>
+          <span class="platform-icon">◉</span>
+          <h3>MiniCPM-o 5</h3>
+          <p>实时看、听、说，支持全双工与打断。</p>
+          <small>已接入 · O5 Harness</small>
+        </div>
+        <div class="platform-card" data-reveal>
+          <span class="platform-icon">◌</span>
+          <h3>MiniCPM-V</h3>
+          <p>照片、视频与画面理解，为回忆提供视觉线索。</p>
+          <small>可扩展 · 视觉记忆</small>
+        </div>
+        <div class="platform-card" data-reveal>
+          <span class="platform-icon">◍</span>
+          <h3>VoxCPM2</h3>
+          <p>多语言语音生成与音色克隆，让章节可以被听见。</p>
+          <small>可扩展 · 多语言</small>
+        </div>
+        <div class="platform-card" data-reveal>
+          <span class="platform-icon">✳</span>
+          <h3>MAP Binding</h3>
+          <p>扫码绑定设备，不把 Key 写进应用。</p>
+          <small>已接入 · 设备凭证</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience section">
+      <div class="section-intro" data-reveal>
+        <p class="kicker">06 / A QUIET EXPERIENCE</p>
+        <h2>它不抢走注意力。<br><em>它把注意力还给你。</em></h2>
+      </div>
+      <div class="experience-layout" data-reveal>
+        <div class="device-mock">
+          <div class="device-top">
+            <span>小鹿光年</span>
+            <i></i>
+          </div>
+          <div class="device-wave">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <p class="device-question">“你刚刚说到外婆的院子，<br>那棵树还在吗？”</p>
+          <div class="device-memory">
+            <span>刚刚记下</span>
+            <strong>外婆的桂花糕</strong>
+            <small>秋天 · 苏州 · 家人</small>
+          </div>
+          <div class="device-bottom"><span>听见</span><span>记住</span><span>陪你</span></div>
+        </div>
+        <div class="experience-copy">
+          <p class="pullquote">“好的陪伴，不是一直说话。<br>是知道什么时候不说话。”</p>
+          <ul>
+            <li><strong>先承认，再回应。</strong>不急着把悲伤变成金句。</li>
+            <li><strong>只问一个问题。</strong>让沉默也有位置。</li>
+            <li><strong>把决定权还给用户。</strong>记忆可以修改、删除、暂停。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="closing">
+      <p class="kicker">A LAST THING</p>
+      <h2>有一天，人会忘记。<br><em>可被认真听过的故事，会留下来。</em></h2>
+      <p>小鹿光年 · Hackathon Prototype · 2026</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>小鹿光年 / AI Memoir Companion</span>
+    <span>松果 CAM × ModelBest × OpenClaw-inspired memory</span>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>
